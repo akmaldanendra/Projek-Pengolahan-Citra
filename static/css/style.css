@@ -1,0 +1,174 @@
+
+:root {
+    --bg: #f7f9fc;
+    --card: #ffffff;
+    --text: #1a1b1e;
+    --border: #dcdcdc;
+    --primary: #0a66ff;
+    --shadow: rgba(0,0,0,0.07);
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    font-family: "Inter", sans-serif;
+}
+
+/* NAVBAR */
+.navbar {
+    background: var(--primary);
+    height: 56px;
+    display: flex;
+    align-items: center;
+    color: white;
+    padding: 0 16px;
+}
+
+/* MAIN LAYOUT */
+.app-flex-container {
+    display: flex;
+    height: calc(100vh - 56px);
+    overflow: hidden;
+}
+
+/* SIDEBAR DESKTOP */
+.sidebar-flex {
+    width: 290px;
+    background: var(--card);
+    border-right: 1px solid var(--border);
+    box-shadow: 2px 0 6px var(--shadow);
+    overflow-y: auto;
+}
+
+/* SIDEBAR CONTENT */
+.sidebar-inner {
+    padding: 16px;
+}
+
+/* MAIN AREA */
+.main-flex {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+}
+
+/* CARD */
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 3px 8px var(--shadow);
+}
+
+/* PREVIEW BOXES */
+.preview-row {
+    display: flex;
+    gap: 16px;
+}
+
+.preview-box {
+    flex: 1;
+    min-width: 0;
+}
+
+.preview-canvas {
+    width: 100%;
+    height: 260px;
+    background: white;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    object-fit: contain;
+}
+
+/* HISTOGRAM */
+.histogram-area {
+    width: 100%;
+    height: 120px;
+    margin-top: 10px;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+/* INPUT FORM */
+.form-select,
+.form-control {
+    border-radius: 10px !important;
+    border: 1px solid var(--border) !important;
+    padding: 10px !important;
+    font-size: 14px !important;
+}
+
+.form-range {
+    height: 24px;
+}
+
+.form-range::-webkit-slider-thumb {
+    background: var(--primary);
+}
+
+/* ADV CARDS */
+.adv-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 14px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px var(--shadow);
+}
+
+/* MOBILE RESPONSIVE ================================================= */
+@media (max-width: 768px) {
+
+    /* Layout stacking */
+    .app-flex-container {
+        flex-direction: column;
+        height: auto;
+        overflow: visible;
+    }
+
+    .sidebar-flex {
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        box-shadow: none;
+    }
+
+    .main-flex {
+        padding: 10px;
+        overflow: visible;
+    }
+
+    /* Preview below sidebar */
+    .preview-row {
+        flex-direction: column;
+    }
+
+    .preview-canvas {
+        height: 240px;
+    }
+
+    .histogram-area {
+        height: 100px;
+    }
+
+    /* Touch-friendly UI */
+    .form-select,
+    .form-control {
+        padding: 14px !important;
+        font-size: 16px !important;
+    }
+
+    .form-range {
+        height: 38px;
+    }
+
+    button {
+        padding: 12px;
+        font-size: 15px;
+        border-radius: 10px !important;
+    }
+}
